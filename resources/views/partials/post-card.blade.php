@@ -4,7 +4,7 @@
         @isset($posts)
             <p>{{ Str::limit($post->body, 150) }}</p>
         @else
-            <p>{{ $post->body }}</p>
+            <p>{!! nl2br(htmlspecialchars($post->body)) !!}</p>
         @endisset
         <div class="card-actions justify-end">
             @isset($posts)
