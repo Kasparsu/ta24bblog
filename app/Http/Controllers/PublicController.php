@@ -18,4 +18,8 @@ class PublicController extends Controller
     {
         return view('buttons');
     }
+
+    public function post(Post $post) {
+        return view('post', compact('post'));
+    }
 }
