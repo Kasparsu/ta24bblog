@@ -2,15 +2,7 @@
 @section('content')
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         @foreach ($posts as $post)
-            <div class="card bg-base-300 shadow-sm">
-                <div class="card-body">
-                    <h2 class="card-title">{{ $post->title }}</h2>
-                    <p>{{ Str::limit($post->body, 150) }}</p>
-                     <div class="card-actions justify-end">
-                        <a href="{{ route('post', $post) }}" class="btn btn-primary">Read More</a>
-                    </div>
-                </div>
-            </div>
+            @include('partials.post-card')
         @endforeach
     </div>
     <div class="my-6">
