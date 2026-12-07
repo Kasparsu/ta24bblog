@@ -10,4 +10,7 @@
             </div>
         @endforeach
     </div>
+    <div class="my-6">
+        {{ $posts->links() }}
+    </div>
 @endsection

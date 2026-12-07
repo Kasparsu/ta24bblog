@@ -9,7 +9,7 @@ class PublicController extends Controller
 {
     public function index(): View
     {
-        $posts = Post::latest()->get();
+        $posts = Post::latest()->paginate(12);
 
         return view('welcome', compact('posts'));
     }

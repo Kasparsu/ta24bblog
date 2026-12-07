@@ -18,3 +18,10 @@ it('shows only the start of a long post body', function () {
         ->assertSee(Str::limit($post->body, 150))
         ->assertDontSee('UNIQUE_ENDING');
 });
+
+it('shows 12 posts per page', function () {
+    Post::factory(13)->create();
+
+    $this->get('/')->assertViewHas('posts', fn ($posts) => $posts->count() === 12);
+    $this->get('/?page=2')->assertViewHas('posts', fn ($posts) => $posts->count() === 1);
+});
